@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ingeniería en Recursos Evaporíticos | UNSXX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="evaporiticos.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Montserrat', 'sans-serif'],
+            serif: ['Libre Baskerville', 'Georgia', 'serif'],
+          },
+          colors: {
+            carbon: '#181818',
+            carbonCard: '#242426',
+            warmCream: '#F7F6F2',
+            softGray: '#F2F2F2',
+            industrialOrange: '#FF5A1F',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="font-sans antialiased selection:bg-[#FF5A1F] selection:text-white">
+
+  <!-- PANTALLA 1: HERO PANORÁMICO + NAVEGACIÓN SUPERIOR -->
+  <section id="inicio" class="relative w-full min-h-[88vh] lg:min-h-[94vh] flex flex-col justify-between overflow-hidden bg-[#1D3557]">
+    <!-- Fotografía panorámica de planta industrial de litio / salar -->
+    <img
+      src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=2000&q=85"
+      onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/1e3a5f/ffffff?text=Planta+Industrial+de+Litio+y+Salar+-+UNSXX';"
+      alt="Planta industrial de procesamiento de recursos evaporíticos y salar al atardecer"
+      class="absolute inset-0 w-full h-full object-cover object-center scale-105"
+    />
+    <!-- Gradiente sutil superior para legibilidad del menú y degradado inferior -->
+    <div class="absolute inset-0 bg-gradient-to-b from-sky-900/45 via-transparent to-[#181818]/90"></div>
+    <div class="absolute inset-0 bg-gradient-to-tr from-[#181818]/75 via-transparent to-amber-500/15"></div>
+
+    <!-- Barra de Navegación Superior -->
+    <header id="main-navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12">
+        <div class="flex items-center justify-between h-20 sm:h-24">
+          <!-- Escudo Institucional UNSXX -->
+          <a href="#inicio" class="flex items-center gap-3.5 group focus:outline-none">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-1 shadow-md border-2 border-[#1E40AF] flex items-center justify-center shrink-0 overflow-hidden">
+              <img src="escudo_UNSXX.jpeg" alt="Escudo de la Universidad Nacional Siglo XX" class="w-full h-full object-contain" />
+            </div>
+            <div class="hidden sm:block">
+              <span id="nav-brand-title" class="block text-[11px] font-extrabold tracking-[0.18em] uppercase text-white drop-shadow">
+                Universidad Nacional "Siglo XX"
+              </span>
+              <span id="nav-brand-sub" class="block text-[10px] font-bold tracking-[0.14em] uppercase text-[#FF5A1F] drop-shadow">
+                Ing. en Recursos Evaporíticos
+              </span>
+            </div>
+          </a>
+
+          <!-- Menú Desktop -->
+          <nav class="hidden lg:flex items-center gap-6 xl:gap-8" aria-label="Navegación principal">
+            <a href="index.html" class="nav-item text-[11px] font-bold tracking-[0.16em] uppercase text-[#FF5A1F] hover:opacity-80 transition drop-shadow-sm">
+              Carreras
+            </a>
+            <a href="#identidad" class="nav-item text-[11px] font-bold tracking-[0.16em] uppercase text-[#FF5A1F] hover:opacity-80 transition drop-shadow-sm">
+              La Carrera
+            </a>
+            <a href="#plan-materias" class="nav-item text-[11px] font-bold tracking-[0.16em] uppercase text-[#FF5A1F] hover:opacity-80 transition drop-shadow-sm">
+              Académica
+            </a>
+            <a href="#instalaciones" class="nav-item text-[11px] font-bold tracking-[0.16em] uppercase text-[#FF5A1F] hover:opacity-80 transition drop-shadow-sm">
+              Instalaciones
+            </a>
+            <a href="#proyeccion" class="nav-item text-[11px] font-bold tracking-[0.16em] uppercase text-[#FF5A1F] hover:opacity-80 transition drop-shadow-sm">
+              Actividades
+            </a>
+            <button
+              id="open-comunicados-btn"
+              type="button"
+              class="px-4 py-2 border border-[#FF5A1F] text-[#FF5A1F] text-[11px] font-bold tracking-[0.16em] uppercase hover:bg-[#FF5A1F] hover:text-white transition"
+            >
+              Comunicados
+            </button>
+            <a href="#contacto" class="nav-item text-[11px] font-bold tracking-[0.16em] uppercase text-[#FF5A1F] hover:opacity-80 transition drop-shadow-sm">
+              Contacto
+            </a>
+            <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-white/90 nav-lang border-l border-white/30 pl-4">
+              ES
+            </span>
+          </nav>
+
+          <!-- Botón Móvil -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="lg:hidden p-2.5 bg-[#181818]/80 text-white border border-white/20 hover:border-[#FF5A1F] transition"
+          >
+            <span class="sr-only">Abrir menú</span>
+            <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menú Desplegable Móvil -->
+      <div id="mobile-menu" class="hidden lg:hidden bg-[#181818] text-white border-t border-white/10 px-6 py-6 space-y-3">
+        <a href="index.html" class="mobile-link block py-2 text-xs font-bold tracking-[0.16em] uppercase text-white hover:text-[#FF5A1F]">Carreras</a>
+        <a href="#identidad" class="mobile-link block py-2 text-xs font-bold tracking-[0.16em] uppercase text-white hover:text-[#FF5A1F]">01. La Carrera / Identidad</a>
+        <a href="#instalaciones" class="mobile-link block py-2 text-xs font-bold tracking-[0.16em] uppercase text-white hover:text-[#FF5A1F]">02. Instalaciones y Actividades</a>
+        <a href="#proyeccion" class="mobile-link block py-2 text-xs font-bold tracking-[0.16em] uppercase text-white hover:text-[#FF5A1F]">03. Perfil y Campo Ocupacional</a>
+        <a href="#plan-materias" class="mobile-link block py-2 text-xs font-bold tracking-[0.16em] uppercase text-white hover:text-[#FF5A1F]">04. Plan de Materias</a>
+        <a href="#contacto" class="mobile-link block py-2 text-xs font-bold tracking-[0.16em] uppercase text-white hover:text-[#FF5A1F]">05. Contacto</a>
+        <div class="pt-3">
+          <button
+            id="open-comunicados-mobile"
+            type="button"
+            class="w-full py-3 border border-[#FF5A1F] text-[#FF5A1F] text-xs font-bold tracking-[0.16em] uppercase hover:bg-[#FF5A1F] hover:text-white transition"
+          >
+            Ver Comunicados Oficiales
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Espaciador superior -->
+    <div class="h-24"></div>
+
+    <!-- Contenido inferior del Hero -->
+    <div class="relative z-10 max-w-[1380px] w-full mx-auto px-4 sm:px-8 lg:px-12 pb-12 sm:pb-16">
+      <div class="max-w-3xl">
+        <p class="text-[11px] sm:text-xs font-bold tracking-[0.22em] uppercase text-[#FF5A1F] mb-3">
+          ÁREA DE TECNOLOGÍA • LLALLAGUA - POTOSÍ - BOLIVIA
+        </p>
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white leading-[1.06]">
+          Ingeniería en Recursos Evaporíticos
+        </h1>
+        <p class="mt-4 font-serif italic text-base sm:text-lg text-white/90 max-w-2xl leading-relaxed">
+          Ciencia aplicada, química de salmueras e industrialización soberana del litio, potasio y sales evaporíticas de los salares bolivianos.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="#identidad"
+            class="px-6 py-3.5 bg-[#FF5A1F] text-white text-xs font-bold tracking-[0.16em] uppercase hover:bg-[#e04810] transition"
+          >
+            Explorar Carrera
+          </a>
+          <a
+            href="#plan-materias"
+            class="px-6 py-3.5 bg-[#181818]/85 border border-white/25 text-white text-xs font-bold tracking-[0.16em] uppercase hover:border-[#FF5A1F] transition"
+          >
+            Plan de Materias
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 2: SECCIÓN 01 — IDENTIDAD INSTITUCIONAL (FONDO BLANCO) -->
+  <section id="identidad" class="bg-white text-[#181818] py-16 sm:py-24">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
+      <!-- Encabezado Editorial con línea fina -->
+      <div class="border-t border-neutral-300 pt-4 pb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <span class="block text-[11px] font-bold tracking-[0.2em] uppercase text-[#FF5A1F] mb-2">
+            01 // CARRERA
+          </span>
+          <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-black uppercase tracking-tight text-[#181818] leading-none">
+            Identidad Institucional
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-neutral-600 max-w-md leading-relaxed">
+          Una carrera nacida en el altiplano para transformar sus recursos con ciencia, soberanía tecnológica y responsabilidad.
+        </p>
+      </div>
+
+      <!-- Bloque Editorial de 3 Columnas (Exacto como la referencia) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 border border-neutral-200 bg-[#F7F6F2]">
+        <!-- Columna 1: Pestañas Verticales Oscuras (#181818) -->
+        <div class="lg:col-span-3 bg-[#181818] text-white flex flex-row lg:flex-col overflow-x-auto no-scrollbar divide-x lg:divide-x-0 lg:divide-y divide-neutral-800" role="tablist" aria-label="Identidad Institucional">
+          <button
+            type="button"
+            data-tab="creacion"
+            class="identity-tab shrink-0 lg:shrink flex-1 lg:flex-initial flex items-center justify-between px-6 py-5 lg:py-7 text-left text-xs font-extrabold tracking-[0.16em] uppercase transition bg-[#242426] text-white border-b-2 lg:border-b-0 lg:border-l-4 border-[#FF5A1F]"
+          >
+            <span>Creación</span>
+            <span class="text-[#FF5A1F] text-sm ml-3">&rsaquo;</span>
+          </button>
+
+          <button
+            type="button"
+            data-tab="vision"
+            class="identity-tab shrink-0 lg:shrink flex-1 lg:flex-initial flex items-center justify-between px-6 py-5 lg:py-7 text-left text-xs font-extrabold tracking-[0.16em] uppercase transition text-neutral-400 hover:text-white hover:bg-[#202022]"
+          >
+            <span>Visión</span>
+            <span class="text-neutral-600 text-sm ml-3">&rsaquo;</span>
+          </button>
+
+          <button
+            type="button"
+            data-tab="mision"
+            class="identity-tab shrink-0 lg:shrink flex-1 lg:flex-initial flex items-center justify-between px-6 py-5 lg:py-7 text-left text-xs font-extrabold tracking-[0.16em] uppercase transition text-neutral-400 hover:text-white hover:bg-[#202022]"
+          >
+            <span>Misión</span>
+            <span class="text-neutral-600 text-sm ml-3">&rsaquo;</span>
+          </button>
+
+          <button
+            type="button"
+            data-tab="objetivos"
+            class="identity-tab shrink-0 lg:shrink flex-1 lg:flex-initial flex items-center justify-between px-6 py-5 lg:py-7 text-left text-xs font-extrabold tracking-[0.16em] uppercase transition text-neutral-400 hover:text-white hover:bg-[#202022]"
+          >
+            <span>Objetivos</span>
+            <span class="text-neutral-600 text-sm ml-3">&rsaquo;</span>
+          </button>
+        </div>
+
+        <!-- Columna 2: Contenido Editorial en Serif Itálica -->
+        <div class="lg:col-span-5 p-8 sm:p-10 lg:p-12 flex flex-col justify-between bg-[#F7F6F2]">
+          <div>
+            <span id="identity-kicker" class="inline-block text-[10px] font-bold tracking-[0.2em] uppercase text-[#FF5A1F] mb-4">
+              FUNDAMENTO HISTÓRICO // UNSXX
+            </span>
+            <p id="identity-body" class="font-serif italic text-base sm:text-lg text-[#262626] leading-[1.85]">
+              La creación de la carrera se fundamenta en la necesidad de aprovechar de manera sostenible los vastos salares existentes en Bolivia, que son una fuente importante de litio y otras sales con aplicaciones en diversas industrias. En particular, la batería de la movilidad eléctrica y el almacenamiento energético limpio.
+            </p>
+            <p id="identity-secondary" class="mt-5 text-xs sm:text-sm text-neutral-600 leading-relaxed">
+              Instituida en la Universidad Nacional "Siglo XX" como respuesta estratégica del Norte de Potosí para formar cuadros técnicos y científicos propios en la industrialización de Uyuni, Coipasa y Pastos Grandes.
+            </p>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-neutral-300/80 flex items-center justify-between text-[11px] font-bold tracking-[0.14em] uppercase text-neutral-500">
+            <span>UNSXX • ÁREA DE TECNOLOGÍA</span>
+            <button id="toggle-all-identity" type="button" class="text-[#FF5A1F] hover:underline">
+              Ver síntesis completa +
+            </button>
+          </div>
+        </div>
+
+        <!-- Columna 3: Fotografía de Estudiantes con Cascos Naranja en Laboratorio -->
+        <div class="lg:col-span-4 relative min-h-[320px] lg:min-h-full bg-neutral-900">
+          <img
+            src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x900/262626/FF5A1F?text=Laboratorio+Evaporiticos+UNSXX';"
+            alt="Estudiantes de Ingeniería en Recursos Evaporíticos con cascos naranja analizando muestras minerales"
+            class="w-full h-full object-cover object-center"
+          />
+          <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#181818]/90 via-[#181818]/40 to-transparent p-6">
+            <p class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#FF5A1F]">
+              ENSEÑANZA - PRODUCCIÓN
+            </p>
+            <p class="text-xs text-white/90 mt-1">
+              Análisis mineralógico y caracterización fisicoquímica de salmueras.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vista Expandible con Creación, Visión y Misión simultáneas -->
+      <div id="all-identity-grid" class="hidden mt-6 grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 bg-[#F7F6F2] border border-neutral-200">
+          <span class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#FF5A1F]">01.1 // CREACIÓN</span>
+          <p class="mt-3 font-serif italic text-sm text-[#181818] leading-relaxed">
+            La creación de la carrera se fundamenta en la necesidad de aprovechar de manera sostenible los vastos salares existentes en Bolivia, fuente estratégica de litio, potasio y boro para la industria y la movilidad eléctrica.
+          </p>
+        </div>
+        <div class="p-6 bg-[#F7F6F2] border border-neutral-200">
+          <span class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#FF5A1F]">01.2 // VISIÓN</span>
+          <p class="mt-3 font-serif italic text-sm text-[#181818] leading-relaxed">
+            Ser una carrera líder a nivel nacional, capaz de satisfacer las necesidades de las exigencias de la región y del país, y adecuarse a los cambios tecnológicos en el área de Recursos Evaporíticos del Litio formando profesionales orgánicos, integrales, críticos e idóneos para el desarrollo.
+          </p>
+        </div>
+        <div class="p-6 bg-[#F7F6F2] border border-neutral-200">
+          <span class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#FF5A1F]">01.3 // MISIÓN</span>
+          <p class="mt-3 font-serif italic text-sm text-[#181818] leading-relaxed">
+            La Carrera Ingeniería Recursos Evaporíticos del Litio de la Universidad Nacional "Siglo XX" tiene como misión formar profesionales orgánicos con compromiso social de alta calidad bajo el sistema de enseñanza-producción, desarrollando un proceso curricular holístico.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 3: SECCIÓN 02 — INSTALACIONES Y ACTIVIDADES (FONDO NEGRO CARBÓN #181818) -->
+  <section id="instalaciones" class="bg-[#181818] text-white py-16 sm:py-24">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
+      <!-- Encabezado Oscuro -->
+      <div class="border-t border-neutral-700 pt-4 pb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <span class="block text-[11px] font-bold tracking-[0.2em] uppercase text-[#FF5A1F] mb-2">
+            02 // INFRAESTRUCTURA
+          </span>
+          <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-black uppercase tracking-tight text-white leading-tight">
+            Instalaciones y Actividades
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-neutral-400 max-w-md leading-relaxed">
+          Laboratorios equipados para el análisis fisicoquímico de salmueras, cristalización fraccionada y prácticas industriales en los salares de Bolivia.
+        </p>
+      </div>
+
+      <!-- Contador Numérico Grande + Controles Cuadrados Naranja -->
+      <div class="flex items-center justify-between mb-6">
+        <div class="flex items-baseline gap-2">
+          <span id="gallery-index" class="text-4xl sm:text-5xl font-black text-white tracking-tight">01</span>
+          <span class="text-xs font-bold tracking-[0.18em] text-neutral-500">/ 03</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="prev-slide-btn"
+            type="button"
+            aria-label="Anterior grupo de instalaciones"
+            class="w-11 h-11 bg-[#FF5A1F] text-white flex items-center justify-center hover:bg-[#e04810] transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            id="next-slide-btn"
+            type="button"
+            aria-label="Siguiente grupo de instalaciones"
+            class="w-11 h-11 bg-[#FF5A1F] text-white flex items-center justify-center hover:bg-[#e04810] transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Galería de 3 Imágenes -->
+      <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Renderizado dinámicamente por JS -->
+      </div>
+
+      <!-- Línea divisoria sutil -->
+      <div class="my-12 border-t border-neutral-800 relative">
+        <div class="w-24 h-0.5 bg-[#FF5A1F] -mt-[1px]"></div>
+      </div>
+
+      <!-- Tarjeta Destacada Inferior: EL SALAR TAMBIÉN ES AULA -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 bg-[#242426] border border-neutral-800 overflow-hidden">
+        <div class="lg:col-span-6 relative min-h-[280px] sm:min-h-[340px]">
+          <img
+            src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85"
+            onerror="this.onerror=null;this.src='https://placehold.co/1000x700/1e293b/FF5A1F?text=Salar+de+Uyuni+-+Practica+de+Campo';"
+            alt="Ingenieros y estudiantes en piscinas evaporíticas turquesa del Salar de Uyuni"
+            class="w-full h-full object-cover object-center"
+          />
+        </div>
+        <div class="lg:col-span-6 p-8 sm:p-12 flex flex-col justify-center">
+          <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#FF5A1F] mb-3">
+            PRÁCTICA DE CAMPO // SALARES
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">
+            El Salar También es Aula
+          </h3>
+          <p class="mt-4 text-xs sm:text-sm text-neutral-300 leading-relaxed">
+            A más de 3.650 m s. n. m., nuestros estudiantes realizan campañas de muestreo de salmueras, monitoreo de evaporación solar en piscinas industriales y evaluación hidrogeológica directamente en los salares de Uyuni y Coipasa.
+          </p>
+          <div class="mt-7">
+            <a
+              href="#proyeccion"
+              class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] uppercase text-[#FF5A1F] hover:text-white transition"
+            >
+              <span>Conoce la carrera</span>
+              <span class="inline-block px-1.5 py-0.5 bg-[#FF5A1F] text-white text-[10px]">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 03 — PERFIL PROFESIONAL Y CAMPO OCUPACIONAL (FONDO BLANCO) -->
+  <section id="proyeccion" class="bg-white text-[#181818] py-16 sm:py-24 border-b border-neutral-200">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
+      <!-- Encabezado Editorial -->
+      <div class="border-t border-neutral-300 pt-4 pb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <span class="block text-[11px] font-bold tracking-[0.2em] uppercase text-[#FF5A1F] mb-2">
+            03 // PROYECCIÓN PROFESIONAL
+          </span>
+          <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-black uppercase tracking-tight text-[#181818] leading-tight">
+            Perfil y Campo Ocupacional
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-neutral-600 max-w-md leading-relaxed">
+          Competencias científicas para el diseño de plantas evaporíticas e inserción directa en la cadena productiva del litio y la química industrial.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Bloque Izquierdo: Perfil Profesional -->
+        <div class="lg:col-span-6 bg-[#F7F6F2] border border-neutral-200 p-8 sm:p-10">
+          <div class="flex items-center justify-between pb-4 mb-6 border-b border-neutral-300">
+            <h3 class="text-lg sm:text-xl font-black uppercase tracking-wide text-[#181818]">
+              Perfil Profesional
+            </h3>
+            <span class="text-[11px] font-bold tracking-[0.16em] uppercase text-[#FF5A1F]">COMPETENCIAS</span>
+          </div>
+
+          <p class="font-serif italic text-sm sm:text-base text-neutral-800 leading-relaxed mb-6">
+            El Ingeniero en Recursos Evaporíticos de la UNSXX es un profesional altamente capacitado para investigar, diseñar, operar y optimizar procesos de extracción y refinación de compuestos químicos provenientes de salmueras y depósitos salinos.
+          </p>
+
+          <ul class="space-y-4 text-xs sm:text-sm text-neutral-700">
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 mt-1.5 bg-[#FF5A1F] shrink-0"></span>
+              <span><strong>Extracción Directa de Litio (EDL) y Evaporación:</strong> Domina tecnologías de adsorción, intercambio iónico, membranas y cristalización fraccionada.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 mt-1.5 bg-[#FF5A1F] shrink-0"></span>
+              <span><strong>Fisicoquímica de Salmueras Multicomponentes:</strong> Modela diagramas de equilibrio de fases para Li⁺, K⁺, Na⁺, Mg²⁺, B y sulfatos.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 mt-1.5 bg-[#FF5A1F] shrink-0"></span>
+              <span><strong>Producción Grado Batería:</strong> Gestiona procesos industriales de Carbonato de Litio (Li₂CO₃), Hidróxido de Litio y materiales catódicos.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 mt-1.5 bg-[#FF5A1F] shrink-0"></span>
+              <span><strong>Gestión Hídrica y Ambiental Sostenible:</strong> Evalúa balances hídricos en cuencas endorreicas y aplica química verde en ecosistemas salinos.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Bloque Derecho: Campo Ocupacional -->
+        <div class="lg:col-span-6 bg-[#181818] text-white p-8 sm:p-10">
+          <div class="flex items-center justify-between pb-4 mb-6 border-b border-neutral-800">
+            <h3 class="text-lg sm:text-xl font-black uppercase tracking-wide text-white">
+              Campo Ocupacional
+            </h3>
+            <span class="text-[11px] font-bold tracking-[0.16em] uppercase text-[#FF5A1F]">SECTORES</span>
+          </div>
+
+          <div class="divide-y divide-neutral-800">
+            <div class="py-4 first:pt-0">
+              <span class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#FF5A1F]">01 // INDUSTRIA ESTRATÉGICA DEL LITIO</span>
+              <h4 class="text-sm sm:text-base font-bold uppercase text-white mt-1">
+                Yacimientos de Litio Bolivianos (YLB) y Complejos Industriales
+              </h4>
+              <p class="text-xs text-neutral-400 mt-1.5 leading-relaxed">
+                Supervisión de piscinas de evaporación, plantas de carbonato de litio, cloruro de potasio y plantas piloto de extracción directa en Uyuni y Coipasa.
+              </p>
+            </div>
+
+            <div class="py-4">
+              <span class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#FF5A1F]">02 // INDUSTRIA QUÍMICA Y FERTILIZANTES</span>
+              <h4 class="text-sm sm:text-base font-bold uppercase text-white mt-1">
+                Plantas de Sales Inorgánicas, Ácido Bórico y Magnesio
+              </h4>
+              <p class="text-xs text-neutral-400 mt-1.5 leading-relaxed">
+                Control de calidad, ingeniería de procesos y producción de fertilizantes potásicos, boratos refinados y reactivos químicos industriales.
+              </p>
+            </div>
+
+            <div class="py-4">
+              <span class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#FF5A1F]">03 // INVESTIGACIÓN E INNOVACIÓN (I+D+i)</span>
+              <h4 class="text-sm sm:text-base font-bold uppercase text-white mt-1">
+                Centros Tecnológicos de Baterías y Nuevos Materiales
+              </h4>
+              <p class="text-xs text-neutral-400 mt-1.5 leading-relaxed">
+                Desarrollo de precursores catódicos, electroquímica aplicada, síntesis de nanomateriales y docencia universitaria especializada.
+              </p>
+            </div>
+
+            <div class="py-4 last:pb-0">
+              <span class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#FF5A1F]">04 // CONSULTORÍA HIDROGEOLÓGICA Y AMBIENTAL</span>
+              <h4 class="text-sm sm:text-base font-bold uppercase text-white mt-1">
+                Evaluación de Reservas y Auditoría Ambiental en Salares
+              </h4>
+              <p class="text-xs text-neutral-400 mt-1.5 leading-relaxed">
+                Cuantificación de acuíferos salinos, gestión sostenible de recursos hídricos y diseño de proyectos de inversión tecnológica.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 4: SECCIÓN 04 — PLAN DE MATERIAS (TABLA RAYADA MINIMALISTA BLANCO / GRIS) -->
+  <section id="plan-materias" class="bg-white text-[#181818] py-16 sm:py-24">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
+      <!-- Encabezado Editorial -->
+      <div class="border-t border-neutral-300 pt-4 pb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <span class="block text-[11px] font-bold tracking-[0.2em] uppercase text-[#FF5A1F] mb-2">
+            04 // ACADÉMICA
+          </span>
+          <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-black uppercase tracking-tight text-[#181818] leading-tight">
+            Plan de Materias
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-neutral-600 max-w-md leading-relaxed">
+          Estructura curricular organizada por semestres académicos, articulando ciencias básicas, química de salmueras e ingeniería de procesos evaporíticos.
+        </p>
+      </div>
+
+      <!-- Barra de Filtros: Pestañas de Semestre + Buscador -->
+      <div class="mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div id="semester-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filtro por semestre">
+          <!-- Generado por JS -->
+        </div>
+
+        <div class="relative w-full lg:w-80 shrink-0">
+          <input
+            id="subject-search"
+            type="text"
+            placeholder="Buscar asignatura o área..."
+            class="w-full pl-3.5 pr-9 py-2.5 bg-[#F5F5F5] border border-neutral-300 text-xs font-medium text-[#181818] placeholder-neutral-500 focus:outline-none focus:border-[#FF5A1F] transition"
+          />
+          <button id="clear-search" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-[#181818] text-xs font-bold">
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabla Exacta Estilo Pantalla 4 (N° | ÁREA | ASIGNATURA) -->
+      <div class="w-full overflow-x-auto border-t border-b border-neutral-300">
+        <table class="w-full text-left border-collapse min-w-[540px]">
+          <thead>
+            <tr class="bg-white border-b border-neutral-300 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#181818]">
+              <th class="py-4 px-4 sm:px-6 w-16 text-center border-r border-neutral-200">N°</th>
+              <th class="py-4 px-4 sm:px-6 w-44 text-neutral-400">Área</th>
+              <th class="py-4 px-4 sm:px-6">Asignatura</th>
+              <th class="py-4 px-4 sm:px-6 w-32 text-right text-neutral-500 hidden sm:table-cell">Semestre</th>
+            </tr>
+          </thead>
+          <tbody id="subjects-tbody" class="text-xs">
+            <!-- Filas generadas dinámicamente por JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pie de Tabla con Contador -->
+      <div class="mt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500">
+        <span id="table-summary">Mostrando 8 asignaturas • 1° Semestre</span>
+        <span>Régimen Semestral • Universidad Nacional "Siglo XX"</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER INSTITUCIONAL OSCURO (#181818) -->
+  <footer id="contacto" class="bg-[#181818] text-white pt-16 pb-10 border-t border-neutral-800">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-neutral-800">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#FF5A1F]">
+            UNIVERSIDAD NACIONAL "SIGLO XX"
+          </span>
+          <h3 class="text-2xl font-black uppercase tracking-tight text-white">
+            Ingeniería en Recursos Evaporíticos
+          </h3>
+          <p class="font-serif italic text-sm text-neutral-400 leading-relaxed max-w-md">
+            Formando profesionales orgánicos para la soberanía científica e industrialización sostenible de los recursos evaporíticos de Bolivia.
+          </p>
+        </div>
+
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-[0.18em] text-white">Navegación</h4>
+          <ul class="space-y-2 text-xs text-neutral-400">
+            <li><a href="#identidad" class="hover:text-[#FF5A1F] transition">01. Identidad Institucional</a></li>
+            <li><a href="#instalaciones" class="hover:text-[#FF5A1F] transition">02. Instalaciones y Actividades</a></li>
+            <li><a href="#proyeccion" class="hover:text-[#FF5A1F] transition">03. Perfil y Campo Ocupacional</a></li>
+            <li><a href="#plan-materias" class="hover:text-[#FF5A1F] transition">04. Plan de Materias</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-4 space-y-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-[0.18em] text-white">Dirección y Contacto</h4>
+          <p class="text-xs text-neutral-400 leading-relaxed">
+            Campus Universitario UNSXX, Área de Tecnología<br />
+            Llallagua, Provincia Rafael Bustillo — Potosí, Bolivia
+          </p>
+          <p class="text-xs text-neutral-300 font-semibold">
+            Correo: evaporiticos@unsxx.edu.bo
+          </p>
+          <div class="pt-2">
+            <button
+              id="open-comunicados-footer"
+              type="button"
+              class="px-4 py-2 border border-[#FF5A1F] text-[#FF5A1F] text-[11px] font-bold tracking-[0.16em] uppercase hover:bg-[#FF5A1F] hover:text-white transition"
+            >
+              Comunicados Académicos
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-neutral-500">
+        <div class="flex items-center gap-3">
+          <img src="escudo_UNSXX.jpeg" alt="Escudo de la Universidad Nacional Siglo XX" class="w-12 h-12 object-contain" />
+          <p>&copy; 2026 Universidad Nacional "Siglo XX" — Ingeniería en Recursos Evaporíticos.</p>
+        </div>
+        <a href="#inicio" class="font-bold uppercase tracking-[0.16em] text-neutral-400 hover:text-[#FF5A1F] transition">
+          Volver arriba &uarr;
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE COMUNICADOS OFICIALES -->
+  <div id="comunicados-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="bg-white text-[#181818] max-w-xl w-full border-t-4 border-[#FF5A1F] p-6 sm:p-8 relative shadow-2xl">
+      <button id="close-comunicados-btn" type="button" class="absolute top-5 right-5 w-9 h-9 bg-[#181818] text-white flex items-center justify-center hover:bg-[#FF5A1F] transition" aria-label="Cerrar comunicados">
+        &times;
+      </button>
+
+      <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#FF5A1F]">
+        DIRECCIÓN DE CARRERA // UNSXX
+      </span>
+      <h3 id="modal-heading" class="text-2xl font-black uppercase tracking-tight text-[#181818] mt-1">
+        Comunicados Oficiales
+      </h3>
+
+      <div class="mt-6 divide-y divide-neutral-200 border-t border-b border-neutral-200">
+        <div class="py-4">
+          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#FF5A1F]">ADMISIÓN GESTIÓN ACADÉMICA</span>
+          <h4 class="text-sm font-bold uppercase text-[#181818] mt-1">Curso Preuniversitario (CPU) y Prueba de Suficiencia (PSA)</h4>
+          <p class="text-xs text-neutral-600 mt-1 leading-relaxed">
+            Inscripciones abiertas en el Área de Tecnología de la UNSXX para postulantes bachilleres a Ingeniería en Recursos Evaporíticos.
+          </p>
+        </div>
+
+        <div class="py-4">
+          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#FF5A1F]">PRÁCTICAS INDUSTRIALES</span>
+          <h4 class="text-sm font-bold uppercase text-[#181818] mt-1">Convocatoria a Campaña de Muestreo en Salar de Uyuni</h4>
+          <p class="text-xs text-neutral-600 mt-1 leading-relaxed">
+            Estudiantes de 6° a 9° semestre habilitados para pasantías técnicas en plantas de carbonato de litio y cloruro de potasio.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end">
+        <button id="close-comunicados-footer" type="button" class="px-6 py-2.5 bg-[#181818] text-white text-xs font-bold tracking-[0.16em] uppercase hover:bg-[#FF5A1F] transition">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. DATOS DE IDENTIDAD INSTITUCIONAL (PESTAÑAS VERTICALES)
+    const identityContent = {
+      creacion: {
+        kicker: 'FUNDAMENTO HISTÓRICO // UNSXX',
+        body: 'La creación de la carrera se fundamenta en la necesidad de aprovechar de manera sostenible los vastos salares existentes en Bolivia, que son una fuente importante de litio y otras sales con aplicaciones en diversas industrias. En particular, la batería de la movilidad eléctrica.',
+        secondary: 'Instituida en la Universidad Nacional "Siglo XX" como respuesta científica del Norte de Potosí para formar ingenieros capaces de industrializar las salmueras de Uyuni, Coipasa y Pastos Grandes.',
+      },
+      vision: {
+        kicker: 'PROYECCIÓN ESTRATÉGICA // UNSXX',
+        body: 'Ser una carrera líder a nivel nacional, capaz de satisfacer las necesidades de las exigencias de la región y del país, y adecuarse a los cambios tecnológicos en el área de Recursos Evaporíticos del Litio formando profesionales orgánicos, integrales, críticos e idóneos para el desarrollo.',
+        secondary: 'Consolidar centros de investigación aplicada en química de salmueras, extracción directa de litio (EDL) y transición energética sustentable.',
+      },
+      mision: {
+        kicker: 'COMPROMISO ACADÉMICO // UNSXX',
+        body: 'La Carrera Ingeniería Recursos Evaporíticos del Litio de la Universidad Nacional "Siglo XX" tiene como misión formar profesionales orgánicos con compromiso social de alta calidad bajo el sistema de enseñanza-producción, desarrollando un proceso curricular holístico.',
+        secondary: 'Articulando teoría científica, práctica de laboratorio y trabajo de campo en salares al servicio de la soberanía tecnológica del Estado.',
+      },
+      objetivos: {
+        kicker: 'OBJETIVOS FORMATIVOS // UNSXX',
+        body: 'Formar ingenieros con dominio integral en la prospección, extracción, procesamiento químico-industrial y gestión ambiental de recursos evaporíticos, capaces de diseñar plantas y optimizar la obtención de sales de alto valor agregado.',
+        secondary: 'Promover la investigación científica e innovación tecnológica en compuestos de litio, potasio, boro y magnesio.',
+      },
+    };
+
+    const identityTabs = document.querySelectorAll('.identity-tab');
+    const identityKicker = document.getElementById('identity-kicker');
+    const identityBody = document.getElementById('identity-body');
+    const identitySecondary = document.getElementById('identity-secondary');
+    const toggleAllBtn = document.getElementById('toggle-all-identity');
+    const allIdentityGrid = document.getElementById('all-identity-grid');
+
+    identityTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-tab');
+        const data = identityContent[key];
+        if (!data) return;
+
+        identityTabs.forEach((btn) => {
+          btn.classList.remove('bg-[#242426]', 'text-white', 'border-b-2', 'lg:border-b-0', 'lg:border-l-4', 'border-[#FF5A1F]');
+          btn.classList.add('text-neutral-400');
+          const arrow = btn.querySelector('span:last-child');
+          if (arrow) arrow.className = 'text-neutral-600 text-sm ml-3';
+        });
+
+        tab.classList.remove('text-neutral-400');
+        tab.classList.add('bg-[#242426]', 'text-white', 'border-b-2', 'lg:border-b-0', 'lg:border-l-4', 'border-[#FF5A1F]');
+        const activeArrow = tab.querySelector('span:last-child');
+        if (activeArrow) activeArrow.className = 'text-[#FF5A1F] text-sm ml-3';
+
+        identityKicker.textContent = data.kicker;
+        identityBody.textContent = data.body;
+        identitySecondary.textContent = data.secondary;
+      });
+    });
+
+    toggleAllBtn.addEventListener('click', () => {
+      const isHidden = allIdentityGrid.classList.contains('hidden');
+      allIdentityGrid.classList.toggle('hidden', !isHidden);
+      allIdentityGrid.classList.toggle('grid', isHidden);
+      toggleAllBtn.textContent = isHidden ? 'Ocultar síntesis -' : 'Ver síntesis completa +';
+    });
+
+    // 2. GALERÍA INTERACTIVA DE INSTALACIONES (PANTALLA 3)
+    const gallerySlides = [
+      [
+        {
+          title: 'Laboratorio de Análisis Instrumental',
+          tag: 'ESPECTROMETRÍA Y SALMUERAS',
+          img: 'https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=900&q=80',
+        },
+        {
+          title: 'Planta Piloto de Procesos Evaporíticos',
+          tag: 'CRISTALIZACIÓN Y SEPARACIÓN',
+          img: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=80',
+        },
+        {
+          title: 'Laboratorio de Química Analítica',
+          tag: 'CONTROL DE PUREZA GRADO BATERÍA',
+          img: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=80',
+        },
+      ],
+      [
+        {
+          title: 'Piscinas de Evaporación Solar',
+          tag: 'CONCENTRACIÓN DE SALMUERAS',
+          img: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80',
+        },
+        {
+          title: 'Taller de Electroquímica y Baterías',
+          tag: 'MATERIALES CATÓDICOS',
+          img: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80',
+        },
+        {
+          title: 'Hidrogeología y Muestreo de Costras',
+          tag: 'PROSPECCIÓN EN SALARES',
+          img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80',
+        },
+      ],
+      [
+        {
+          title: 'Simulación de Plantas Químicas',
+          tag: 'INGENIERÍA DE PROCESOS',
+          img: 'https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=900&q=80',
+        },
+        {
+          title: 'Gestión Hídrica y Química Verde',
+          tag: 'SOSTENIBILIDAD AMBIENTAL',
+          img: 'https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=900&q=80',
+        },
+        {
+          title: 'Investigación Aplicada UNSXX',
+          tag: 'ENSEÑANZA - PRODUCCIÓN',
+          img: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80',
+        },
+      ],
+    ];
+
+    let currentSlideIndex = 0;
+    const galleryGrid = document.getElementById('gallery-grid');
+    const galleryIndexLabel = document.getElementById('gallery-index');
+    const prevSlideBtn = document.getElementById('prev-slide-btn');
+    const nextSlideBtn = document.getElementById('next-slide-btn');
+
+    function renderGallery() {
+      const items = gallerySlides[currentSlideIndex];
+      galleryIndexLabel.textContent = String(currentSlideIndex + 1).padStart(2, '0');
+
+      galleryGrid.innerHTML = items
+        .map(
+          (item) => `
+          <article class="group bg-[#242426] border border-neutral-800 overflow-hidden">
+            <div class="aspect-[4/3] overflow-hidden bg-neutral-900">
+              <img
+                src="${item.img}"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/242426/FF5A1F?text=Instalaciones+UNSXX';"
+                alt="${item.title}"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
+              />
+            </div>
+            <div class="p-4 border-t border-neutral-800">
+              <span class="block text-[10px] font-bold tracking-[0.18em] uppercase text-[#FF5A1F]">${item.tag}</span>
+              <h3 class="text-xs sm:text-sm font-bold uppercase text-white mt-1">${item.title}</h3>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    prevSlideBtn.addEventListener('click', () => {
+      currentSlideIndex = (currentSlideIndex - 1 + gallerySlides.length) % gallerySlides.length;
+      renderGallery();
+    });
+
+    nextSlideBtn.addEventListener('click', () => {
+      currentSlideIndex = (currentSlideIndex + 1) % gallerySlides.length;
+      renderGallery();
+    });
+
+    // 3. PLAN DE MATERIAS (TABLA ESTILO PANTALLA 4)
+    const curriculum = [
+      // 1° Semestre (Incluye exactamente las asignaturas visibles en la captura de referencia)
+      { semester: 1, area: 'BASICA', name: 'ALGEBRA SUPERIOR Y LINEAL' },
+      { semester: 1, area: 'BASICA', name: 'CALCULO I' },
+      { semester: 1, area: 'BASICA', name: 'FISICA Y LABORATORIO' },
+      { semester: 1, area: 'BASICA', name: 'QUIMICA GENERAL E INORGANICA' },
+      { semester: 1, area: 'ESPECIALIDAD', name: 'PROGRAMACION PARA INGENIERIA' },
+      { semester: 1, area: 'ESPECIALIDAD', name: 'METODOLOGIA DE LA INVESTIGACION' },
+      { semester: 1, area: 'ESPECIALIDAD', name: 'QUIMICA ORGANICA GENERAL' },
+      { semester: 1, area: 'ESPECIALIDAD', name: 'GEOLOGIA GENERAL Y FISICA' },
+
+      // 2° Semestre
+      { semester: 2, area: 'BASICA', name: 'CALCULO II' },
+      { semester: 2, area: 'BASICA', name: 'FISICA II (ELECTROMAGNETISMO) Y LABORATORIO' },
+      { semester: 2, area: 'BASICA', name: 'QUIMICA ANALITICA CUALITATIVA' },
+      { semester: 2, area: 'BASICA', name: 'DIBUJO TECNICO Y DISENO CAD INDUSTRIAL' },
+      { semester: 2, area: 'ESPECIALIDAD', name: 'MINERALOGIA Y PETROLOGIA EVAPORITICA' },
+      { semester: 2, area: 'ESPECIALIDAD', name: 'FORMACION POLITICO SINDICAL Y REALIDAD NACIONAL' },
+
+      // 3° Semestre
+      { semester: 3, area: 'BASICA', name: 'ECUACIONES DIFERENCIALES' },
+      { semester: 3, area: 'BASICA', name: 'PROBABILIDAD Y ESTADISTICA APLICADA' },
+      { semester: 3, area: 'BASICA', name: 'QUIMICA ANALITICA CUANTITATIVA E INSTRUMENTAL' },
+      { semester: 3, area: 'ESPECIALIDAD', name: 'FISICOQUIMICA I (TERMODINAMICA QUIMICA)' },
+      { semester: 3, area: 'ESPECIALIDAD', name: 'HIDROLOGIA E HIDROGEOLOGIA DE SALARES' },
+      { semester: 3, area: 'ESPECIALIDAD', name: 'TOPOGRAFIA Y GEOMATICA DE CUENCAS SALINAS' },
+
+      // 4° Semestre
+      { semester: 4, area: 'ESPECIALIDAD', name: 'FISICOQUIMICA II (EQUILIBRIO DE FASES Y SOLUCIONES)' },
+      { semester: 4, area: 'ESPECIALIDAD', name: 'BALANCE DE MATERIA Y ENERGIA' },
+      { semester: 4, area: 'ESPECIALIDAD', name: 'MECANICA DE FLUIDOS Y TRANSPORTE DE SALMUERAS' },
+      { semester: 4, area: 'ESPECIALIDAD', name: 'QUIMICA DE SALMUERAS NATURALES Y DIAGRAMAS DE JANECKE' },
+      { semester: 4, area: 'ESPECIALIDAD', name: 'ELECTROQUIMICA APLICADA' },
+      { semester: 4, area: 'BASICA', name: 'INGLES TECNICO CIENTIFICO' },
+
+      // 5° Semestre
+      { semester: 5, area: 'ESPECIALIDAD', name: 'TRANSFERENCIA DE CALOR Y EVAPORACION SOLAR' },
+      { semester: 5, area: 'ESPECIALIDAD', name: 'TRANSFERENCIA DE MASA Y CRISTALIZACION FRACCIONADA' },
+      { semester: 5, area: 'ESPECIALIDAD', name: 'PROSPECCION Y EVALUACION DE RESERVAS EVAPORITICAS' },
+      { semester: 5, area: 'ESPECIALIDAD', name: 'CIENCIA DE MATERIALES Y CORROSION EN MEDIOS SALINOS' },
+      { semester: 5, area: 'ESPECIALIDAD', name: 'QUIMICA AMBIENTAL Y GESTION HIDRICA EN SALARES' },
+      { semester: 5, area: 'ESPECIALIDAD', name: 'OPERACIONES UNITARIAS DE SEPARACION SOLIDO-LIQUIDO' },
+
+      // 6° Semestre
+      { semester: 6, area: 'ESPECIALIDAD', name: 'TECNOLOGIA DE EXTRACCION DIRECTA DE LITIO (EDL)' },
+      { semester: 6, area: 'ESPECIALIDAD', name: 'PROCESOS DE OBTENCION DE CARBONATO E HIDROXIDO DE LITIO' },
+      { semester: 6, area: 'ESPECIALIDAD', name: 'SEPARACION POR MEMBRANAS E INTERCAMBIO IONICO' },
+      { semester: 6, area: 'ESPECIALIDAD', name: 'INSTRUMENTACION Y CONTROL AUTOMATICO DE PROCESOS' },
+      { semester: 6, area: 'ESPECIALIDAD', name: 'SIMULACION Y MODELAMIENTO DE PLANTAS QUIMICAS' },
+      { semester: 6, area: 'ESPECIALIDAD', name: 'SEGURIDAD INDUSTRIAL Y SALUD OCUPACIONAL' },
+
+      // 7° Semestre
+      { semester: 7, area: 'ESPECIALIDAD', name: 'INDUSTRIALIZACION DE POTASIO, BORO Y MAGNESIO' },
+      { semester: 7, area: 'ESPECIALIDAD', name: 'MATERIALES CATODICOS Y TECNOLOGIA DE BATERIAS ION-LITIO' },
+      { semester: 7, area: 'ESPECIALIDAD', name: 'DISENO DE PLANTAS Y EQUIPOS EVAPORITICOS' },
+      { semester: 7, area: 'ESPECIALIDAD', name: 'ECONOMIA MINERA Y EVALUACION DE PROYECTOS ESTRATEGICOS' },
+      { semester: 7, area: 'ESPECIALIDAD', name: 'EVALUACION DE IMPACTO AMBIENTAL Y ECONOMIA CIRCULAR' },
+      { semester: 7, area: 'ESPECIALIDAD', name: 'LEGISLACION DE RECURSOS EVAPORITICOS E HIDROCARBUROS' },
+
+      // 8° Semestre
+      { semester: 8, area: 'ESPECIALIDAD', name: 'OPERACION Y OPTIMIZACION DE PLANTAS PILOTO E INDUSTRIALES' },
+      { semester: 8, area: 'ESPECIALIDAD', name: 'GESTION DE CALIDAD Y CERTIFICACION GRADO BATERIA' },
+      { semester: 8, area: 'ESPECIALIDAD', name: 'ENERGIAS RENOVABLES INTEGRADAS A SALARES' },
+      { semester: 8, area: 'ESPECIALIDAD', name: 'GERENCIA DE OPERACIONES Y MANTENIMIENTO INDUSTRIAL' },
+      { semester: 8, area: 'ESPECIALIDAD', name: 'TALLER DE INVESTIGACION APLICADA' },
+      { semester: 8, area: 'ESPECIALIDAD', name: 'ELECTIVA DE ESPECIALIDAD (NANOMATERIALES / HIDROMETALURGIA)' },
+
+      // 9° Semestre
+      { semester: 9, area: 'ESPECIALIDAD', name: 'PRACTICA INDUSTRIAL SUPERVISADA EN COMPLEJOS EVAPORITICOS' },
+      { semester: 9, area: 'ESPECIALIDAD', name: 'MODALIDAD DE GRADUACION (TESIS / PROYECTO DE GRADO / TRABAJO DIRIGIDO)' },
+    ];
+
+    let selectedSemester = 1;
+    let searchQuery = '';
+
+    const semesterTabsEl = document.getElementById('semester-tabs');
+    const subjectsTbody = document.getElementById('subjects-tbody');
+    const tableSummary = document.getElementById('table-summary');
+    const subjectSearchInput = document.getElementById('subject-search');
+    const clearSearchBtn = document.getElementById('clear-search');
+
+    function renderSemesterTabs() {
+      const tabs = [
+        { id: 1, label: '1° Sem.' },
+        { id: 2, label: '2° Sem.' },
+        { id: 3, label: '3° Sem.' },
+        { id: 4, label: '4° Sem.' },
+        { id: 5, label: '5° Sem.' },
+        { id: 6, label: '6° Sem.' },
+        { id: 7, label: '7° Sem.' },
+        { id: 8, label: '8° Sem.' },
+        { id: 9, label: '9° Sem.' },
+        { id: 'all', label: 'Todos' },
+      ];
+
+      semesterTabsEl.innerHTML = tabs
+        .map((tab) => {
+          const active = selectedSemester === tab.id;
+          const classes = active
+            ? 'bg-[#181818] text-white border-[#181818]'
+            : 'bg-[#F5F5F5] text-neutral-700 border-neutral-300 hover:border-[#FF5A1F] hover:text-[#181818]';
+          return `
+            <button
+              type="button"
+              data-sem="${tab.id}"
+              class="sem-btn shrink-0 px-3.5 py-2 border text-[11px] font-bold uppercase tracking-[0.12em] transition ${classes}"
+            >
+              ${tab.label}
+            </button>
+          `;
+        })
+        .join('');
+
+      document.querySelectorAll('.sem-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-sem');
+          selectedSemester = val === 'all' ? 'all' : Number(val);
+          renderSemesterTabs();
+          renderTable();
+        });
+      });
+    }
+
+    function renderTable() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = curriculum.filter((item) => {
+        const matchSem = selectedSemester === 'all' || item.semester === selectedSemester;
+        const matchText =
+          !q || item.name.toLowerCase().includes(q) || item.area.toLowerCase().includes(q);
+        return matchSem && matchText;
+      });
+
+      const semText =
+        selectedSemester === 'all' ? 'Todos los semestres' : `${selectedSemester}° Semestre`;
+      tableSummary.textContent = `Mostrando ${filtered.length} ${
+        filtered.length === 1 ? 'asignatura' : 'asignaturas'
+      } • ${semText}`;
+
+      if (filtered.length === 0) {
+        subjectsTbody.innerHTML = `
+          <tr>
+            <td colspan="4" class="py-10 px-6 text-center text-neutral-500 font-medium">
+              No se encontraron asignaturas que coincidan con "${searchQuery}".
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      subjectsTbody.innerHTML = filtered
+        .map((row, idx) => {
+          const rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-[#F2F2F2]';
+          return `
+            <tr class="${rowBg} border-b border-neutral-200/80 hover:bg-[#FF5A1F]/5 transition">
+              <td class="py-3.5 px-4 sm:px-6 text-center font-semibold text-neutral-500 border-r border-neutral-200">
+                ${idx + 1}
+              </td>
+              <td class="py-3.5 px-4 sm:px-6 font-bold uppercase tracking-wider text-neutral-400">
+                ${row.area}
+              </td>
+              <td class="py-3.5 px-4 sm:px-6 font-bold uppercase tracking-wide text-[#181818]">
+                ${row.name}
+              </td>
+              <td class="py-3.5 px-4 sm:px-6 text-right font-semibold text-neutral-500 hidden sm:table-cell">
+                ${row.semester}° SEM
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    subjectSearchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+      if (searchQuery.length > 0 && selectedSemester !== 'all') {
+        selectedSemester = 'all';
+        renderSemesterTabs();
+      }
+      renderTable();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      subjectSearchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderTable();
+      subjectSearchInput.focus();
+    });
+
+    // 4. COMPORTAMIENTO NAVBAR AL HACER SCROLL + MENÚ MÓVIL + MODAL COMUNICADOS
+    const navbar = document.getElementById('main-navbar');
+    const navBrandTitle = document.getElementById('nav-brand-title');
+    const navLang = document.querySelector('.nav-lang');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('nav-scrolled');
+        navBrandTitle.classList.remove('text-white');
+        navBrandTitle.classList.add('text-[#181818]');
+        if (navLang) {
+          navLang.classList.remove('text-white/90', 'border-white/30');
+          navLang.classList.add('text-[#181818]', 'border-neutral-300');
+        }
+      } else {
+        navbar.classList.remove('nav-scrolled');
+        navBrandTitle.classList.add('text-white');
+        navBrandTitle.classList.remove('text-[#181818]');
+        if (navLang) {
+          navLang.classList.add('text-white/90', 'border-white/30');
+          navLang.classList.remove('text-[#181818]', 'border-neutral-300');
+        }
+      }
+    });
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    function toggleMobileMenu(forceClose = false) {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      const open = forceClose ? false : isHidden;
+      mobileMenu.classList.toggle('hidden', !open);
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => toggleMobileMenu(true));
+    });
+
+    const comunicadosModal = document.getElementById('comunicados-modal');
+    const openBtns = [
+      document.getElementById('open-comunicados-btn'),
+      document.getElementById('open-comunicados-mobile'),
+      document.getElementById('open-comunicados-footer'),
+    ];
+    const closeBtns = [
+      document.getElementById('close-comunicados-btn'),
+      document.getElementById('close-comunicados-footer'),
+    ];
+
+    openBtns.forEach((btn) => {
+      if (btn) {
+        btn.addEventListener('click', () => {
+          toggleMobileMenu(true);
+          comunicadosModal.classList.remove('hidden');
+          comunicadosModal.classList.add('flex');
+        });
+      }
+    });
+
+    closeBtns.forEach((btn) => {
+      if (btn) {
+        btn.addEventListener('click', () => {
+          comunicadosModal.classList.add('hidden');
+          comunicadosModal.classList.remove('flex');
+        });
+      }
+    });
+
+    comunicadosModal.addEventListener('click', (e) => {
+      if (e.target === comunicadosModal) {
+        comunicadosModal.classList.add('hidden');
+        comunicadosModal.classList.remove('flex');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !comunicadosModal.classList.contains('hidden')) {
+        comunicadosModal.classList.add('hidden');
+        comunicadosModal.classList.remove('flex');
+      }
+    });
+
+    // Inicializar vistas
+    renderGallery();
+    renderSemesterTabs();
+    renderTable();
+  </script>
+</body>
+</html>

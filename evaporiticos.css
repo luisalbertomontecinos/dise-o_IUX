@@ -1,0 +1,21 @@
+
+body {
+  background-color: #FFFFFF;
+  color: #e0d2d2;
+  overflow-x: hidden;
+}
+
+.nav-scrolled {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #E5E5E5;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

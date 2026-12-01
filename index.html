@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conoce las carreras de la Universidad Nacional Siglo XX.">
+    <title>Carreras | Universidad Nacional Siglo XX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Montserrat, Arial, sans-serif;
+            color: #20232a;
+            background: #f4f6f8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        .hero {
+            padding: 4.5rem 1.5rem 4rem;
+            color: #fff;
+            text-align: center;
+            background: linear-gradient(135deg, #12304a, #176b70);
+        }
+
+        .hero img {
+            width: 76px;
+            height: 76px;
+            margin-bottom: 1rem;
+            padding: 5px;
+            border-radius: 50%;
+            background: #fff;
+            object-fit: contain;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 1rem auto 0;
+            color: #e3edf2;
+            line-height: 1.7;
+        }
+
+        main {
+            width: min(1080px, calc(100% - 2rem));
+            margin: 3rem auto;
+        }
+
+        h2 {
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .career-card {
+            display: flex;
+            min-height: 220px;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 1.5rem;
+            border: 1px solid #e1e6eb;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 8px 24px #172b3b0d;
+        }
+
+        .career-card h3 {
+            margin: 0 0 .75rem;
+            color: #123d58;
+            font-size: 1.15rem;
+            line-height: 1.45;
+        }
+
+        .career-card p {
+            margin: 0 0 1.5rem;
+            color: #56616b;
+            font-size: .92rem;
+            line-height: 1.6;
+        }
+
+        .career-card a {
+            margin-top: auto;
+            color: #087c78;
+            font-weight: 700;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+        }
+
+        footer {
+            padding: 1.5rem;
+            color: #59636d;
+            text-align: center;
+            font-size: .85rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <img src="escudo_UNSXX.jpeg" alt="Escudo de la Universidad Nacional Siglo XX">
+        <h1>Universidad Nacional "Siglo XX"</h1>
+        <p>Explora la oferta académica y conoce las carreras, su formación profesional y sus áreas de trabajo.</p>
+    </header>
+
+    <main>
+        <h2>Nuestras carreras</h2>
+        <div class="career-grid">
+            <article class="career-card">
+                <h3>Ingeniería en Recursos Evaporíticos</h3>
+                <p>Ciencia aplicada e industrialización de los recursos de los salares.</p>
+                <a href="evaporiticos.html">Conocer la carrera</a>
+            </article>
+            <article class="career-card">
+                <h3>Ingeniería Biomédica</h3>
+                <p>Tecnología e ingeniería al servicio de la salud humana.</p>
+                <a href="biomedica.html">Conocer la carrera</a>
+            </article>
+            <article class="career-card">
+                <h3>Fisioterapia y Kinesiología</h3>
+                <p>Formación en prevención, rehabilitación y bienestar comunitario.</p>
+                <a href="fisioterapia.html">Conocer la carrera</a>
+            </article>
+            <article class="career-card">
+                <h3>Medicina Nuclear</h3>
+                <p>Diagnóstico por imagen molecular y tecnología aplicada a la salud.</p>
+                <a href="medicina%20nuclear.html">Conocer la carrera</a>
+            </article>
+        </div>
+    </main>
+
+    <footer>Universidad Nacional "Siglo XX" · Llallagua, Potosí, Bolivia</footer>
+</body>
+</html>
